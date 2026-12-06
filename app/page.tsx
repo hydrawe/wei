@@ -23,6 +23,10 @@ import {
   koreanReference,
 } from "@/lib/korean-mapping"
 import {
+  transcribeRussian, transcribeRussianLatin, transcribeRussianIpa,
+  russianKeyboardRows, russianPhrases, russianReference, russianReferenceRows,
+} from "@/lib/russian-mapping"
+import {
   transcribeGerman, transcribeGermanLatin, transcribeGermanIpa, germanKeyboardRows, germanPhrases, germanReference,
   transcribeFrench, transcribeFrenchLatin, transcribeFrenchIpa, frenchKeyboardRows, frenchPhrases, frenchReference,
 } from "@/lib/european-mapping"
@@ -36,10 +40,11 @@ export default function Home() {
         </div>
 
         <Tabs defaultValue="arabic" className="w-full">
-          <TabsList className="mb-6 grid h-auto w-full grid-cols-2 gap-1 p-1 sm:grid-cols-3 lg:grid-cols-5">
+          <TabsList className="mb-6 grid h-auto w-full grid-cols-2 gap-1 p-1 sm:grid-cols-3 lg:grid-cols-6">
             <TabsTrigger className="min-h-9 px-2 text-xs sm:text-sm" value="arabic">Arabic</TabsTrigger>
             <TabsTrigger className="min-h-9 px-2 text-xs sm:text-sm" value="japanese">Japanese</TabsTrigger>
             <TabsTrigger className="min-h-9 px-2 text-xs sm:text-sm" value="korean">Korean</TabsTrigger>
+            <TabsTrigger className="min-h-9 px-2 text-xs sm:text-sm" value="russian">Russian</TabsTrigger>
             <TabsTrigger className="min-h-9 px-2 text-xs sm:text-sm" value="german">German</TabsTrigger>
             <TabsTrigger className="min-h-9 px-2 text-xs sm:text-sm" value="french">French</TabsTrigger>
           </TabsList>
@@ -86,6 +91,22 @@ export default function Home() {
               reference={koreanReference}
               referenceTitle="Korean Jamo Reference"
               scriptPlaceholder="여기에 한국어를 입력하세요..."
+            />
+          </TabsContent>
+
+          <TabsContent value="russian">
+            <CjkTranscriber
+              scriptName="Russian"
+              langCode="ru"
+              toLatin={transcribeRussian}
+              toScript={transcribeRussianLatin}
+              toIpa={transcribeRussianIpa}
+              keyboardRows={russianKeyboardRows}
+              phrases={russianPhrases}
+              reference={russianReference}
+              referenceRows={russianReferenceRows}
+              referenceTitle="Russian Alphabet Reference"
+              scriptPlaceholder="Введите текст на русском языке..."
             />
           </TabsContent>
 
