@@ -10,12 +10,12 @@ import type { ReferenceItem } from "./korean-mapping"
 export const russianMapping: Record<string, string> = {
   // Vowels
   а: "a",
-  е: "ye",
+  е: "e",
   о: "o",
   у: "u",
   и: "i",
   ы: "yi",
-  э: "e",
+  э: "eh",
   ё: "yo",
   ю: "yu",
   я: "ya",
@@ -67,12 +67,12 @@ export function transcribeRussianLatin(text: string): string {
 // Cyrillic letter -> short description shown in the letter reference
 export const russianDescriptions: Record<string, string> = {
   а: 'A - a (like "a" in "father")',
-  е: 'Ye - ye (like "ye" in "yes")',
+  е: 'Ye - e (like "ye" in "yes")',
   о: 'O - o (like "o" in "more")',
   у: 'U - u (like "oo" in "boot")',
   и: 'I - i (like "ee" in "see")',
   ы: 'Yery - yi (like "i" in "bill", further back)',
-  э: 'E - e (like "e" in "met")',
+  э: 'E - eh (like "e" in "met")',
   ё: 'Yo - yo (like "yo" in "yonder")',
   ю: 'Yu - yu (like "u" in "use")',
   я: 'Ya - ya (like "ya" in "yard")',
@@ -154,7 +154,7 @@ export function transcribeRussianIpa(text: string): string {
 const key = (cyrillic: string): KeyDef => ({ latin: russianMapping[cyrillic], arabic: cyrillic, label: russianMapping[cyrillic] })
 
 export const russianKeyboardRows: KeyDef[][] = [
-  ["а", "э", "и", "о", "у", "я", "е", "ы", "ё", "ю"].map(key), // vowels: a, e, i, o, u, ya, ye, yi, yo, yu
+  ["а", "э", "и", "о", "у", "я", "е", "ы", "ё", "ю"].map(key), // vowels: a, eh, i, o, u, ya, e, yi, yo, yu
   ["б", "в", "г", "д", "ж", "з", "й", "к", "л", "м", "н"].map(key), // consonants
   ["п", "р", "с", "т", "ф", "х", "ц", "ч", "ш", "щ"].map(key), // consonants
   ["ь", "ъ"].map(key), // soft / hard signs
@@ -180,11 +180,11 @@ const russianRow = (...codes: string[]): (ReferenceItem | null)[] => [
 export const russianReferenceRows: { description: string; rows: (ReferenceItem | null)[][] }[] = [
   {
     description: "Hard vowels",
-    rows: [russianRow("a", "e", "yi", "o", "u")],
+    rows: [russianRow("a", "eh", "yi", "o", "u")],
   },
   {
     description: "Soft vowels",
-    rows: [russianRow("ya", "ye", "i", "yo", "yu")],
+    rows: [russianRow("ya", "e", "i", "yo", "yu")],
   },
   {
     description: "Consonants",
