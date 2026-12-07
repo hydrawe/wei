@@ -13,8 +13,8 @@ export const russianMapping: Record<string, string> = {
   е: "ye",
   о: "o",
   у: "u",
-  и: "yi",
-  ы: "i",
+  и: "i",
+  ы: "yi",
   э: "e",
   ё: "yo",
   ю: "yu",
@@ -70,8 +70,8 @@ export const russianDescriptions: Record<string, string> = {
   е: 'Ye - ye (like "ye" in "yes")',
   о: 'O - o (like "o" in "more")',
   у: 'U - u (like "oo" in "boot")',
-  и: 'I - yi (like "ee" in "see")',
-  ы: 'Yery - i (like "i" in "bill", further back)',
+  и: 'I - i (like "ee" in "see")',
+  ы: 'Yery - yi (like "i" in "bill", further back)',
   э: 'E - e (like "e" in "met")',
   ё: 'Yo - yo (like "yo" in "yonder")',
   ю: 'Yu - yu (like "u" in "use")',
@@ -154,7 +154,7 @@ export function transcribeRussianIpa(text: string): string {
 const key = (cyrillic: string): KeyDef => ({ latin: russianMapping[cyrillic], arabic: cyrillic, label: russianMapping[cyrillic] })
 
 export const russianKeyboardRows: KeyDef[][] = [
-  ["а", "э", "ы", "о", "у", "я", "е", "и", "ё", "ю"].map(key), // vowels: a, e, i, o, u, ya, ye, yi, yo, yu
+  ["а", "э", "и", "о", "у", "я", "е", "ы", "ё", "ю"].map(key), // vowels: a, e, i, o, u, ya, ye, yi, yo, yu
   ["б", "в", "г", "д", "ж", "з", "й", "к", "л", "м", "н"].map(key), // consonants
   ["п", "р", "с", "т", "ф", "х", "ц", "ч", "ш", "щ"].map(key), // consonants
   ["ь", "ъ"].map(key), // soft / hard signs
@@ -180,11 +180,11 @@ const russianRow = (...codes: string[]): (ReferenceItem | null)[] => [
 export const russianReferenceRows: { description: string; rows: (ReferenceItem | null)[][] }[] = [
   {
     description: "Hard vowels",
-    rows: [russianRow("a", "e", "i", "o", "u")],
+    rows: [russianRow("a", "e", "yi", "o", "u")],
   },
   {
     description: "Soft vowels",
-    rows: [russianRow("ya", "ye", "yi", "yo", "yu")],
+    rows: [russianRow("ya", "ye", "i", "yo", "yu")],
   },
   {
     description: "Consonants",
