@@ -15,14 +15,6 @@ import {
 } from "@/lib/japanese-mapping"
 import { transcribeJapaneseWithKanji, toKanaReading } from "@/lib/japanese-kanji"
 import {
-  transcribeKorean,
-  transcribeKoreanLatin,
-  transcribeKoreanIpa,
-  koreanKeyboardRows,
-  koreanPhrases,
-  koreanReference,
-} from "@/lib/korean-mapping"
-import {
   transcribeRussian, transcribeRussianLatin, transcribeRussianIpa,
   russianKeyboardRows, russianPhrases, russianReference, russianReferenceRows,
 } from "@/lib/russian-mapping"
@@ -40,10 +32,9 @@ export default function Home() {
         </div>
 
         <Tabs defaultValue="arabic" className="w-full">
-          <TabsList className="mb-6 grid h-auto w-full grid-cols-2 gap-1 p-1 sm:grid-cols-3 lg:grid-cols-6">
+          <TabsList className="mb-6 grid h-auto w-full grid-cols-2 gap-1 p-1 sm:grid-cols-3 lg:grid-cols-5">
             <TabsTrigger className="min-h-9 px-2 text-xs sm:text-sm" value="arabic">Arabic</TabsTrigger>
             <TabsTrigger className="min-h-9 px-2 text-xs sm:text-sm" value="japanese">Japanese</TabsTrigger>
-            <TabsTrigger className="min-h-9 px-2 text-xs sm:text-sm" value="korean">Korean</TabsTrigger>
             <TabsTrigger className="min-h-9 px-2 text-xs sm:text-sm" value="russian">Russian</TabsTrigger>
             <TabsTrigger className="min-h-9 px-2 text-xs sm:text-sm" value="german">German</TabsTrigger>
             <TabsTrigger className="min-h-9 px-2 text-xs sm:text-sm" value="french">French</TabsTrigger>
@@ -76,21 +67,6 @@ export default function Home() {
               referenceRows={japaneseReferenceRows}
               referenceTitle="Japanese Kana Reference"
               scriptPlaceholder="ここに日本語を入力してください..."
-            />
-          </TabsContent>
-
-          <TabsContent value="korean">
-            <CjkTranscriber
-              scriptName="Korean"
-              langCode="ko"
-              toLatin={transcribeKorean}
-              toScript={transcribeKoreanLatin}
-              toIpa={transcribeKoreanIpa}
-              keyboardRows={koreanKeyboardRows}
-              phrases={koreanPhrases}
-              reference={koreanReference}
-              referenceTitle="Korean Jamo Reference"
-              scriptPlaceholder="여기에 한국어를 입력하세요..."
             />
           </TabsContent>
 
