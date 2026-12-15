@@ -15,11 +15,6 @@ import {
 } from "@/lib/japanese-mapping"
 import { transcribeJapaneseWithKanji, toKanaReading } from "@/lib/japanese-kanji"
 import {
-  transcribeRussian, transcribeRussianLatin, transcribeRussianIpa,
-  russianKeyboardRows, russianPhrases, russianReference, russianReferenceRows,
-} from "@/lib/russian-mapping"
-import {
-  transcribeGerman, transcribeGermanLatin, transcribeGermanIpa, germanKeyboardRows, germanPhrases, germanReference,
   transcribeFrench, transcribeFrenchLatin, transcribeFrenchIpa, frenchKeyboardRows, frenchPhrases, frenchReference,
 } from "@/lib/european-mapping"
 
@@ -32,11 +27,9 @@ export default function Home() {
         </div>
 
         <Tabs defaultValue="arabic" className="w-full">
-          <TabsList className="mb-6 grid h-auto w-full grid-cols-2 gap-1 p-1 sm:grid-cols-3 lg:grid-cols-5">
+          <TabsList className="mb-6 grid h-auto w-full grid-cols-2 gap-1 p-1 sm:grid-cols-3 lg:grid-cols-3">
             <TabsTrigger className="min-h-9 px-2 text-xs sm:text-sm" value="arabic">Arabic</TabsTrigger>
             <TabsTrigger className="min-h-9 px-2 text-xs sm:text-sm" value="japanese">Japanese</TabsTrigger>
-            <TabsTrigger className="min-h-9 px-2 text-xs sm:text-sm" value="russian">Russian</TabsTrigger>
-            <TabsTrigger className="min-h-9 px-2 text-xs sm:text-sm" value="german">German</TabsTrigger>
             <TabsTrigger className="min-h-9 px-2 text-xs sm:text-sm" value="french">French</TabsTrigger>
           </TabsList>
 
@@ -70,23 +63,6 @@ export default function Home() {
             />
           </TabsContent>
 
-          <TabsContent value="russian">
-            <CjkTranscriber
-              scriptName="Russian"
-              langCode="ru"
-              toLatin={transcribeRussian}
-              toScript={transcribeRussianLatin}
-              toIpa={transcribeRussianIpa}
-              keyboardRows={russianKeyboardRows}
-              phrases={russianPhrases}
-              reference={russianReference}
-              referenceRows={russianReferenceRows}
-              referenceTitle="Russian Alphabet Reference"
-              scriptPlaceholder="Введите текст на русском языке..."
-            />
-          </TabsContent>
-
-          <TabsContent value="german"><CjkTranscriber scriptName="German" langCode="de" toLatin={transcribeGerman} toScript={transcribeGermanLatin} toIpa={transcribeGermanIpa} keyboardRows={germanKeyboardRows} phrases={germanPhrases} reference={germanReference} referenceTitle="German Alphabet Reference" scriptPlaceholder="Geben Sie hier deutschen Text ein..." /></TabsContent>
           <TabsContent value="french"><CjkTranscriber scriptName="French" langCode="fr" toLatin={transcribeFrench} toScript={transcribeFrenchLatin} toIpa={transcribeFrenchIpa} keyboardRows={frenchKeyboardRows} phrases={frenchPhrases} reference={frenchReference} referenceTitle="French Alphabet Reference" scriptPlaceholder="Saisissez du texte français ici..." /></TabsContent>
 
         </Tabs>
