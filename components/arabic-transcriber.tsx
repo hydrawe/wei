@@ -43,7 +43,7 @@ interface ArabicTranscriberProps {
   /** Writing direction of the script textarea. Defaults to "rtl" (Arabic/Persian);
    * set to "ltr" for left-to-right scripts like Cyrillic. */
   scriptDir?: "rtl" | "ltr"
-  /** Show the Arabic diacritic/tanwin keys (a, i, u, av, iv, uv) on the keyboard.
+  /** Show the Arabic diacritic/tanwin keys (a, i, u, av, iv, uv, p, pv) on the keyboard.
    * Defaults to true; set to false for scripts without them (e.g. Russian). */
   showDiacritics?: boolean
   /**
@@ -66,7 +66,8 @@ const arabicKeyFeatures: { term: string; description: string }[] = [
     description: 'like "tv", "dv", "sv", "gv", "sc", "dc", "tc", "zc" represent specific sounds',
   },
   { term: "Tanwin", description: '(nunation) is represented as "av", "iv", "uv"' },
-  { term: "Shadda", description: "(consonant doubling) doubles the previous consonant" },
+  { term: "Sukun", description: '(no vowel) is represented as "p"' },
+  { term: "Shadda", description: '(consonant doubling) is represented as "pv"' },
 ]
 
 const arabicPronunciationTips: { code: string; char: string; description: string }[] = [
@@ -727,6 +728,24 @@ export function ArabicTranscriber({
                       >
                         <span className="font-mono text-xs sm:text-sm font-semibold">uv</span>
                         <span className="text-base sm:text-xl font-arabic">ٌ</span>
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="min-w-10 sm:min-w-11 h-12 sm:h-14 flex flex-col items-center justify-center gap-0.5 px-1.5 sm:px-2.5"
+                        onClick={() => handleKeyPress('ْ', 'p')}
+                      >
+                        <span className="font-mono text-xs sm:text-sm font-semibold">p</span>
+                        <span className="text-base sm:text-xl font-arabic">ْ</span>
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="min-w-10 sm:min-w-11 h-12 sm:h-14 flex flex-col items-center justify-center gap-0.5 px-1.5 sm:px-2.5"
+                        onClick={() => handleKeyPress('ّ', 'pv')}
+                      >
+                        <span className="font-mono text-xs sm:text-sm font-semibold">pv</span>
+                        <span className="text-base sm:text-xl font-arabic">ّ</span>
                       </Button>
                     </>
                   )}
