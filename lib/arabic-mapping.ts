@@ -64,11 +64,11 @@ export const arabicMapping: Record<string, string> = {
   'ً': 'av', // tanwin fatha (accusative)
   'ٌ': 'uv', // tanwin damma (nominative)
   'ٍ': 'iv', // tanwin kasra (genitive)
-  'ْ': '', // sukun (silent)
+  'ْ': 'p', // sukun (no vowel, marks a silent consonant)
   'َ': 'a', // fatha
   'ِ': 'i', // kasra
   'ُ': 'u', // damma
-  'ّ': '', // shadda (handled specially - doubles the consonant)
+  'ّ': 'pv', // shadda (doubles the consonant)
 
   // Common ligatures
   'لا': 'le',
@@ -118,8 +118,9 @@ export function scriptToLatin(
       }
     }
 
-    // Handle shadda (doubles the previous consonant by repeating its Latin form)
-    if (char === 'ّ') {
+    // Fallback for scripts that don't give shadda its own Latin code: double
+    // the previous consonant. Arabic maps shadda to "pv" instead.
+    if (char === 'ّ' && mapping[char] === '') {
       if (lastConsonantLatin) {
         if (vowelAfterConsonant) {
           // Insert the doubled consonant BEFORE the already-emitted vowel so
@@ -191,6 +192,8 @@ export const latinToArabicMap: Record<string, string> = {
   'av': 'ً',
   'iv': 'ٍ',
   'uv': 'ٌ',
+  'pv': 'ّ',
+  'p': 'ْ',
   'ho': 'ة',
   'ao': 'ٰ',
   'yo': 'ى',
@@ -246,33 +249,8 @@ export function latinToScript(
     // Try to match the longest possible sequence first
     for (const key of sortedKeys) {
       if (lowerText.slice(i, i + key.length) === key) {
-        const scriptChar = latinToScriptMap[key]
-
-        if (consonantSet.has(scriptChar)) {
-          // Count how many times this same consonant code repeats in a row.
-          let runLength = 0
-          while (lowerText.slice(i + runLength * key.length, i + (runLength + 1) * key.length) === key) {
-            runLength++
-          }
-
-          // Each pair of identical consonants becomes one shadda. For an odd
-          // run (e.g. "lll"), the FIRST letter stays single and the trailing
-          // letters pair up, so "elll" -> ل + لّ (only the last two doubled).
-          let remaining = runLength
-          if (remaining % 2 === 1) {
-            result += scriptChar
-            remaining--
-          }
-          for (let pair = 0; pair < remaining / 2; pair++) {
-            result += scriptChar + 'ّ'
-          }
-
-          i += key.length * runLength
-        } else {
-          result += scriptChar
-          i += key.length
-        }
-
+        result += latinToScriptMap[key]
+        i += key.length
         matched = true
         break
       }
@@ -332,6 +310,8 @@ export const arabicDescriptions: Record<string, string> = {
   'ح': 'Ha (emphatic) - x (fogging up window)',
   'خ': 'Kha - xv (whispered gargle)',
   'م': 'Mim - m',
+  'ْ': 'Sukun - p (marks a consonant with no vowel)',
+  'ّ': 'Shadda - pv (doubles the consonant)',
 }
 
 // Shared types for the transcriber UI

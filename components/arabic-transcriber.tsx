@@ -43,7 +43,7 @@ interface ArabicTranscriberProps {
   /** Writing direction of the script textarea. Defaults to "rtl" (Arabic/Persian);
    * set to "ltr" for left-to-right scripts like Cyrillic. */
   scriptDir?: "rtl" | "ltr"
-  /** Show the Arabic diacritic/tanwin keys (a, i, u, av, iv, uv) on the keyboard.
+  /** Show the Arabic diacritic/tanwin keys (a, i, u, av, iv, uv, p, pv) on the keyboard.
    * Defaults to true; set to false for scripts without them (e.g. Russian). */
   showDiacritics?: boolean
   /**
@@ -66,7 +66,8 @@ const arabicKeyFeatures: { term: string; description: string }[] = [
     description: 'like "tv", "dv", "sv", "gv", "sc", "dc", "tc", "zc" represent specific sounds',
   },
   { term: "Tanwin", description: '(nunation) is represented as "av", "iv", "uv"' },
-  { term: "Shadda", description: "(consonant doubling) doubles the previous consonant" },
+  { term: "Sukun", description: '(no vowel) is represented as "p"' },
+  { term: "Shadda", description: '(consonant doubling) is represented as "pv"' },
 ]
 
 const arabicPronunciationTips: { code: string; char: string; description: string }[] = [
@@ -331,12 +332,11 @@ export function ArabicTranscriber({
 
   const handleBackspace = () => {
     setSource("arabic")
-    setArabicText((prev) => [...prev].slice(0, -1).join(""))
-    // For latin, we need to handle multi-char sequences
-    setLatinText((prev) => {
-      // Simple approach: remove last character
-      return prev.slice(0, -1)
-    })
+    // Re-derive Latin from the remaining script so multi-character codes
+    // (e.g. "pv", "tv", "av") are removed as one unit.
+    const next = [...arabicText].slice(0, -1).join("")
+    setArabicText(next)
+    setLatinText(toLatin(next))
   }
 
   const handleSpace = () => {
@@ -728,6 +728,24 @@ export function ArabicTranscriber({
                         <span className="font-mono text-xs sm:text-sm font-semibold">uv</span>
                         <span className="text-base sm:text-xl font-arabic">ٌ</span>
                       </Button>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="min-w-10 sm:min-w-11 h-12 sm:h-14 flex flex-col items-center justify-center gap-0.5 px-1.5 sm:px-2.5"
+                        onClick={() => handleKeyPress('ْ', 'p')}
+                      >
+                        <span className="font-mono text-xs sm:text-sm font-semibold">p</span>
+                        <span className="text-base sm:text-xl font-arabic">ْ</span>
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="min-w-10 sm:min-w-11 h-12 sm:h-14 flex flex-col items-center justify-center gap-0.5 px-1.5 sm:px-2.5"
+                        onClick={() => handleKeyPress('ّ', 'pv')}
+                      >
+                        <span className="font-mono text-xs sm:text-sm font-semibold">pv</span>
+                        <span className="text-base sm:text-xl font-arabic">ّ</span>
+                      </Button>
                     </>
                   )}
                   <Button
@@ -805,10 +823,11 @@ export function ArabicTranscriber({
         <CardContent>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {Object.entries(descriptions).map(([arabic, description]) => (
-              <div
+              <button
                 key={arabic}
-                className="flex items-center gap-3 p-3 rounded-lg border bg-card hover:bg-accent/50 transition-colors cursor-pointer"
-                onClick={() => setArabicText((prev) => prev + arabic)}
+                type="button"
+                className="flex w-full items-center gap-3 p-3 rounded-lg border bg-card text-left hover:bg-accent/50 transition-colors cursor-pointer"
+                onClick={() => handleKeyPress(arabic, mapping[arabic] ?? "")}
               >
                 <span className="text-3xl font-arabic w-10 text-center">{arabic}</span>
                 <div className="flex-1 min-w-0">
@@ -830,7 +849,7 @@ export function ArabicTranscriber({
                     {description.split(" - ")[0]}
                   </div>
                 </div>
-              </div>
+              </button>
             ))}
           </div>
         </CardContent>
