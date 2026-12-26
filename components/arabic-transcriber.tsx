@@ -332,12 +332,11 @@ export function ArabicTranscriber({
 
   const handleBackspace = () => {
     setSource("arabic")
-    setArabicText((prev) => [...prev].slice(0, -1).join(""))
-    // For latin, we need to handle multi-char sequences
-    setLatinText((prev) => {
-      // Simple approach: remove last character
-      return prev.slice(0, -1)
-    })
+    // Re-derive Latin from the remaining script so multi-character codes
+    // (e.g. "pv", "tv", "av") are removed as one unit.
+    const next = [...arabicText].slice(0, -1).join("")
+    setArabicText(next)
+    setLatinText(toLatin(next))
   }
 
   const handleSpace = () => {
@@ -824,10 +823,11 @@ export function ArabicTranscriber({
         <CardContent>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {Object.entries(descriptions).map(([arabic, description]) => (
-              <div
+              <button
                 key={arabic}
-                className="flex items-center gap-3 p-3 rounded-lg border bg-card hover:bg-accent/50 transition-colors cursor-pointer"
-                onClick={() => setArabicText((prev) => prev + arabic)}
+                type="button"
+                className="flex w-full items-center gap-3 p-3 rounded-lg border bg-card text-left hover:bg-accent/50 transition-colors cursor-pointer"
+                onClick={() => handleKeyPress(arabic, mapping[arabic] ?? "")}
               >
                 <span className="text-3xl font-arabic w-10 text-center">{arabic}</span>
                 <div className="flex-1 min-w-0">
@@ -849,7 +849,7 @@ export function ArabicTranscriber({
                     {description.split(" - ")[0]}
                   </div>
                 </div>
-              </div>
+              </button>
             ))}
           </div>
         </CardContent>
