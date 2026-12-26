@@ -92,11 +92,11 @@ export function scriptToLatin(
 ): string {
   let result = ''
   // Track the full Latin transliteration of the previous consonant so that a
-  // following shadda can repeat the entire sequence (e.g. "sv" -> "svsv").
+  // shadda without its own code can repeat the entire sequence (e.g. "sv" -> "svsv").
   let lastConsonantLatin = ''
   // Vowel marks emitted since that consonant. A shadda can appear either before
-  // OR after the vowel (e.g. "يَّ" vs "يّ"), so we must double the consonant
-  // while keeping the vowel in place: "يَّة" -> "yya", not "ya".
+  // OR after the vowel in the source, so its code is inserted ahead of these
+  // marks to keep the Latin shadda-first: "يَّة" -> "ypvaho", not "yapvho".
   let vowelAfterConsonant = ''
   // Combining vowel/diacritic marks that attach to the preceding consonant.
   const vowelMarks = new Set(['ً', 'ٌ', 'ٍ', 'ْ', 'َ', 'ِ', 'ُ', 'ّ', 'ٰ'])
@@ -118,18 +118,15 @@ export function scriptToLatin(
       }
     }
 
-    // Fallback for scripts that don't give shadda its own Latin code: double
-    // the previous consonant. Arabic maps shadda to "pv" instead.
-    if (char === 'ّ' && mapping[char] === '') {
-      if (lastConsonantLatin) {
-        if (vowelAfterConsonant) {
-          // Insert the doubled consonant BEFORE the already-emitted vowel so
-          // that "يَّ" becomes "yya" instead of "yay".
-          result = result.slice(0, result.length - vowelAfterConsonant.length) +
-            lastConsonantLatin + vowelAfterConsonant
-        } else {
-          result += lastConsonantLatin
-        }
+    // Shadda: emit its Latin code before any short-vowel marks already
+    // attached to the previous consonant, so a shadda typed after the vowel
+    // still reads shadda-first. Scripts that don't give shadda its own code
+    // fall back to doubling the previous consonant.
+    if (char === 'ّ') {
+      const shadda = mapping[char] || lastConsonantLatin
+      if (shadda) {
+        result = result.slice(0, result.length - vowelAfterConsonant.length) +
+          shadda + vowelAfterConsonant
       }
       continue
     }
